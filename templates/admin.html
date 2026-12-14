@@ -8,6 +8,8 @@
     <form method="post" action="{{ url_for('admin_toggle') }}">
       <button class="secondary">{{ "Close choices" if is_open else "Reopen choices" }}</button></form>
     <a class="btn green" href="{{ url_for('admin_csv') }}">Download as spreadsheet</a>
+    <a class="btn" href="{{ url_for('admin_cards') }}" target="_blank">🖨️ Print cards for everyone</a>
+    <a class="btn green" href="{{ url_for('admin_cards', which='waiting') }}" target="_blank">Print cards for those still to choose</a>
     <form method="post" action="{{ url_for('admin_logout') }}"><button class="secondary">Sign out</button></form>
   </div>
 
@@ -37,6 +39,7 @@
       <td><div class="row">
         <form method="post" action="{{ url_for('admin_clear') }}"><input type="hidden" name="id" value="{{ p.id }}">
           <button class="small secondary"{% if not p.charity_id %} disabled{% endif %}>Clear pick</button></form>
+        <a class="small-link" href="{{ url_for('admin_cards', id=p.id) }}" target="_blank">Print card</a>
         <form method="post" action="{{ url_for('admin_remove') }}" data-name="{{ p.name }}"
           onsubmit="return confirm('Remove ' + this.dataset.name + '? Their link will stop working.')">
           <input type="hidden" name="id" value="{{ p.id }}"><button class="small secondary">Remove</button></form>

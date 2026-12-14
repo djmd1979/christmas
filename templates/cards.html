@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Cards to print – {{ site_title }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    @page { size: A4 portrait; margin: 0; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body { font-family: 'Lora', Georgia, serif; color: #2b1d14; background: #ddd;
+           -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .help { font: 15px/1.5 system-ui, sans-serif; max-width: 210mm; margin: 16px auto; background: #fff;
+            padding: 14px 18px; border-radius: 8px; }
+    .help button { font: 600 15px system-ui, sans-serif; padding: 8px 16px; border-radius: 20px; border: 0;
+                   background: #c8102e; color: #fff; cursor: pointer; }
+    .sheet { width: 210mm; height: 297mm; margin: 0 auto 10mm; background: #fff; position: relative;
+             display: grid; grid-template-columns: 105mm 105mm; grid-template-rows: 148.5mm 148.5mm;
+             page-break-after: always; break-after: page; overflow: hidden; }
+    .sheet:last-child { page-break-after: auto; break-after: auto; }
+    /* dashed cutting guides */
+    .sheet::before, .sheet::after { content: ""; position: absolute; border: 0 dashed #bbb; }
+    .sheet::before { left: 105mm; top: 0; bottom: 0; border-left-width: .3mm; }
+    .sheet::after { top: 148.5mm; left: 0; right: 0; border-top-width: .3mm; }
+    .card { padding: 6mm; }
+    .inner { height: 100%; border: 3.5mm solid transparent; border-radius: 4mm;
+             border-image: repeating-linear-gradient(45deg, #c8102e 0 3mm, #fff 3mm 6mm, #0f5132 6mm 9mm, #fff 9mm 12mm) 10;
+             background: #fffaf0; text-align: center; padding: 4mm 5mm;
+             display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
+    .deco { font-size: 7mm; letter-spacing: 1.5mm; line-height: 1; }
+    h1 { font-family: 'Mountains of Christmas', cursive; color: #c8102e; font-size: 9mm; line-height: 1;
+         margin: 1mm 0 0; }
+    .to { font-size: 4.6mm; margin: 0; }
+    .to strong { color: #0f5132; }
+    .msg { font-size: 3.4mm; line-height: 1.4; margin: 0; }
+    .qr { width: 40mm; height: 40mm; padding: 1.5mm; background: #fff; border-radius: 2mm;
+          box-shadow: 0 0 0 .6mm #f5c542; }
+    .qr svg { width: 100%; height: 100%; display: block; }
+    .scan { font-size: 3.2mm; font-weight: 600; color: #0f5132; margin: 0; }
+    .nopay { font: 700 3.1mm/1.3 system-ui, sans-serif; background: #f5c542; color: #7a0019;
+             border-radius: 2mm; padding: 1.5mm 3mm; margin: 0; }
+    .link { font: 2.4mm/1.2 ui-monospace, monospace; color: #6b5a4a; word-break: break-all; margin: 0; }
+    .sign { font-family: 'Mountains of Christmas', cursive; font-size: 5mm; color: #c8102e; margin: 0; }
+    @media print {
+      body { background: #fff; }
+      .help { display: none; }
+      .sheet { margin: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="help">
+    <p><strong>{{ count }} {{ "card" if count == 1 else "cards" }}</strong> on
+      {{ sheets|length }} A4 {{ "sheet" if sheets|length == 1 else "sheets" }}, four A6 cards per sheet.</p>
+    <p>When printing, choose <strong>A4</strong>, <strong>Portrait</strong>, scale <strong>100%</strong> (or "Actual size"),
+      margins <strong>None</strong>, and turn on <strong>Background graphics</strong> so the colours print.
+      Cut along the dashed lines.</p>
+    <p><button onclick="window.print()">🖨️ Print</button> &nbsp; <a href="{{ url_for('admin') }}">Back to admin</a></p>
+  </div>
+  {% if not count %}<div class="help"><p>No one to print for.</p></div>{% endif %}
+  {% for sheet in sheets %}
+  <div class="sheet">
+    {% for c in sheet %}
+    <div class="card"><div class="inner">
+      <div class="deco">🎄🎁⭐🎁🎄</div>
+      <h1>Merry Christmas!</h1>
+      <p class="to">To <strong>{{ c.name }}</strong></p>
+      <p class="msg">This year your present is a <strong>£{{ amount }} gift to charity</strong>.
+        Scan the code to choose which charity it goes to.</p>
+      <div class="qr">{{ c.qr }}</div>
+      <p class="scan">📱 Scan with your phone's camera</p>
+      <p class="nopay">You don't pay anything – {{ host_name }} makes the donation for you</p>
+      <p class="link">{{ c.link }}</p>
+      <p class="sign">With love, {{ host_name }} x</p>
+    </div></div>
+    {% endfor %}
+  </div>
+  {% endfor %}
+</body>
+</html>
