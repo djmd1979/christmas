@@ -9,15 +9,6 @@
     "icon": "💜"
   },
   {
-    "id": "wicci",
-    "name": "Western Isles Cancer Care Initiative",
-    "cause": "Cancer support",
-    "area": "Outer Hebrides",
-    "blurb": "A local island charity giving people with cancer help with travel and living costs, plus counselling and complementary therapies at its centre in Stornoway.",
-    "url": "https://www.justgiving.com/charity/wicci",
-    "icon": "🎗️"
-  },
-  {
     "id": "bethesda",
     "name": "Bethesda Hospice",
     "cause": "Hospice and end-of-life care",
@@ -25,13 +16,22 @@
     "blurb": "The islands' own hospice, caring for people (many with cancer) and their families at the end of life.",
     "url": "https://www.palliativecarescotland.org.uk/content/services_by_nhs_board/?id=63",
     "icon": "🕯️"
+  },  
+  {
+    "id": "macmillan",
+    "name": "Macmillan Cancer Support",
+    "cause": "Cancer Support",
+    "area": "UK Wide",
+    "blurb": "We know cancer can affect you physically, emotionally and financially. We're here to help.",
+    "url": "https://www.macmillan.org.uk/",
+    "icon": "🎗️"
   },
   {
     "id": "mnd-scotland",
     "name": "MND Scotland",
     "cause": "Motor neurone disease support",
     "area": "Scotland",
-    "blurb": "Gives people with MND and their families across Scotland, including the islands, advice, equipment, grants and emotional support.",
+    "blurb": "Gives people with MND and their families across Scotland, advice, equipment, grants and emotional support.",
     "url": "https://mndscotland.org.uk",
     "icon": "💙"
   },
