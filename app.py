@@ -20,9 +20,12 @@ import time
 from datetime import datetime
 from functools import wraps
 
+import qrcode
+import qrcode.image.svg
 from dotenv import load_dotenv
 from flask import (Flask, Response, abort, g, redirect, render_template,
                    request, session, url_for)
+from markupsafe import Markup
 
 load_dotenv()
 
@@ -302,6 +305,38 @@ def admin_toggle():
     )
     db.commit()
     return redirect(url_for("admin"))
+
+
+def qr_svg(text):
+    """Return an inline SVG QR code for the given text."""
+    img = qrcode.make(text, image_factory=qrcode.image.svg.SvgPathImage,
+                      error_correction=qrcode.constants.ERROR_CORRECT_M, border=1)
+    svg = img.to_string(encoding="unicode")
+    if svg.startswith("<?xml"):
+        svg = svg.split("?>", 1)[1]
+    return Markup(svg)
+
+
+@app.route("/admin/cards")
+@admin_required
+def admin_cards():
+    """Printable A6 cards (four to an A4 sheet), each with a personal QR code."""
+    db = get_db()
+    which = request.args.get("which", "all")
+    if request.args.get("id"):
+        people = db.execute("SELECT * FROM people WHERE id=?", (request.args["id"],)).fetchall()
+    elif which == "waiting":
+        people = db.execute("SELECT * FROM people WHERE charity_id IS NULL "
+                            "ORDER BY name COLLATE NOCASE").fetchall()
+    else:
+        people = db.execute("SELECT * FROM people ORDER BY name COLLATE NOCASE").fetchall()
+    base = base_url()
+    cards = []
+    for p in people:
+        link = base + url_for("person_page", token=p["token"])
+        cards.append({"name": p["name"], "link": link, "qr": qr_svg(link)})
+    sheets = [cards[i:i + 4] for i in range(0, len(cards), 4)]
+    return render_template("cards.html", sheets=sheets, count=len(cards))
 
 
 @app.route("/admin/picks.csv")

@@ -81,8 +81,12 @@ Built with Flask, gunicorn and python-dotenv, like Don's other sites.
 2. Under **Add people**, type everyone's names, one per line, and press Add.
 3. Press **Copy link** next to each person and send it to them. Anyone with a
    link can choose for that person, so send each link only to its owner.
-4. When everyone has chosen, press **Close choices**.
-5. Use **Who to donate to** (or **Download as spreadsheet**) to make the
+4. To post or hand out cards instead, press **Print cards for everyone** (or
+   **Print card** next to one person). This gives A4 sheets with four A6 cards
+   each, every one with that person's own QR code. Print at 100% / actual size,
+   no margins, with background graphics on, then cut along the dashed lines.
+5. When everyone has chosen, press **Close choices**.
+6. Use **Who to donate to** (or **Download as spreadsheet**) to make the
    donations.
 
 ## Changing the charities
@@ -94,6 +98,7 @@ Don't change a charity's `id` once people have picked it.
 
 ```
 git pull
+venv/bin/pip install -r requirements.txt
 sudo systemctl restart christmas
 ```
 
