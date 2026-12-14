@@ -3,7 +3,7 @@
     "id": "alzheimer-scotland",
     "name": "Alzheimer Scotland",
     "cause": "Dementia support",
-    "area": "Scotland, with a centre in Stornoway",
+    "area": "Scotland",
     "blurb": "Runs the Western Isles Dementia Resource Centre in Stornoway, with day care, carers' groups, advice and activities for people living with dementia and their families.",
     "url": "https://www.alzscot.org",
     "icon": "💜"
@@ -22,7 +22,7 @@
     "name": "Macmillan Cancer Support",
     "cause": "Cancer Support",
     "area": "UK Wide",
-    "blurb": "We know cancer can affect you physically, emotionally and financially. We're here to help.",
+    "blurb": "Supporting people living with cancer physically, emotionally and financially",
     "url": "https://www.macmillan.org.uk/",
     "icon": "🎗️"
   },
@@ -48,7 +48,7 @@
     "id": "lullaby-trust",
     "name": "The Lullaby Trust",
     "cause": "Sudden infant death",
-    "area": "UK, now including Scotland",
+    "area": "UK Wide",
     "blurb": "Supports bereaved families after the sudden death of a baby and gives safer-sleep advice. It took over the work of the Scottish Cot Death Trust in 2026.",
     "url": "https://www.lullabytrust.org.uk/supporting-families-in-scotland/",
     "icon": "👶"
