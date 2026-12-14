@@ -38,6 +38,7 @@
     .qr { width: 40mm; height: 40mm; padding: 1.5mm; background: #fff; border-radius: 2mm;
           box-shadow: 0 0 0 .6mm #f5c542; }
     .qr svg { width: 100%; height: 100%; display: block; }
+    .by { font-size: 3.4mm; margin: 0; color: #7a0019; }
     .scan { font-size: 3.2mm; font-weight: 600; color: #0f5132; margin: 0; }
     .nopay { font: 700 3.1mm/1.3 system-ui, sans-serif; background: #f5c542; color: #7a0019;
              border-radius: 2mm; padding: 1.5mm 3mm; margin: 0; }
@@ -69,6 +70,7 @@
       <p class="to">To <strong>{{ c.name }}</strong></p>
       <p class="msg">This year your present is a <strong>£{{ amount }} gift to charity</strong>.
         Scan the code to choose which charity it goes to.</p>
+      {% if deadline %}<p class="by">⏰ Please choose by <strong>{{ deadline }}</strong></p>{% endif %}
       <div class="qr">{{ c.qr }}</div>
       <p class="scan">📱 Scan with your phone's camera</p>
       <p class="nopay">You don't pay anything – {{ host_name }} makes the donation for you</p>

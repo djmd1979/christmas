@@ -3,10 +3,10 @@
 {% block sub %}Admin{% endblock %}
 {% block body %}
   <div class="notice">{{ people|length }} invited &middot; {{ people|length - waiting }} chosen &middot;
-    {{ waiting }} still to choose. Choices are <strong>{{ "open" if is_open else "closed" }}</strong>.</div>
+    {{ waiting }} still to choose. Choices are <strong>{{ "open" if is_open else "closed" }}</strong>{% if deadline_passed %} because the deadline ({{ deadline }}) has passed. To reopen, change DEADLINE in .env and restart{% elif deadline %} (deadline: {{ deadline }}){% endif %}.</div>
   <div class="row">
     <form method="post" action="{{ url_for('admin_toggle') }}">
-      <button class="secondary">{{ "Close choices" if is_open else "Reopen choices" }}</button></form>
+      <button class="secondary">{{ "Close choices now" if manually_open else "Reopen choices" }}</button></form>
     <a class="btn green" href="{{ url_for('admin_csv') }}">Download as spreadsheet</a>
     <a class="btn" href="{{ url_for('admin_cards') }}" target="_blank">🖨️ Print cards for everyone</a>
     <a class="btn green" href="{{ url_for('admin_cards', which='waiting') }}" target="_blank">Print cards for those still to choose</a>

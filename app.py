@@ -17,7 +17,7 @@ import os
 import secrets
 import sqlite3
 import time
-from datetime import datetime
+from datetime import date, datetime
 from functools import wraps
 
 import qrcode
@@ -37,6 +37,18 @@ CHARITIES_PATH = os.getenv("CHARITIES_FILE", os.path.join(HERE, "charities.json"
 ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD", "")
 if ADMIN_PASSWORD == "change-me-please":
     ADMIN_PASSWORD = ""  # refuse the example password
+
+
+def parse_deadline(value):
+    """Last day people can choose (YYYY-MM-DD). Empty means no deadline."""
+    try:
+        return date.fromisoformat(value) if value else None
+    except ValueError:
+        raise SystemExit(f"DEADLINE in .env should look like 2026-12-31, not {value!r}")
+
+
+DEADLINE = parse_deadline(os.getenv("DEADLINE", "2026-12-31").strip())
+DEADLINE_TEXT = f"{DEADLINE.day} {DEADLINE:%B %Y}" if DEADLINE else ""
 
 app = Flask(__name__)
 app.config.update(
@@ -101,9 +113,19 @@ init_db()
 load_charities()  # fail early if charities.json has a typo
 
 
-def picks_open():
+def manually_open():
+    """Don's own open/closed switch on the admin page."""
     row = get_db().execute("SELECT value FROM settings WHERE key='open'").fetchone()
     return row is None or row["value"] == "1"
+
+
+def deadline_passed():
+    # Choices stay open until the end of the deadline day (server's local time).
+    return DEADLINE is not None and date.today() > DEADLINE
+
+
+def picks_open():
+    return manually_open() and not deadline_passed()
 
 
 def counts():
@@ -132,6 +154,7 @@ def site_vars():
         "host_name": app.config["HOST_NAME"],
         "amount": app.config["AMOUNT"],
         "money": money,
+        "deadline": DEADLINE_TEXT,
     }
 
 
@@ -147,7 +170,8 @@ def headers(resp):
 
 @app.route("/")
 def home():
-    return render_template("home.html", charities=load_charities(), counts=counts())
+    return render_template("home.html", charities=load_charities(), counts=counts(),
+                           is_open=picks_open())
 
 
 def find_person(token):
@@ -258,6 +282,8 @@ def admin():
         summary=summary,
         waiting=waiting,
         is_open=picks_open(),
+        manually_open=manually_open(),
+        deadline_passed=deadline_passed(),
         base=base_url(),
     )
 
@@ -301,7 +327,7 @@ def admin_toggle():
     db.execute(
         "INSERT INTO settings(key, value) VALUES('open', ?) "
         "ON CONFLICT(key) DO UPDATE SET value=excluded.value",
-        ("0" if picks_open() else "1",),
+        ("0" if manually_open() else "1",),
     )
     db.commit()
     return redirect(url_for("admin"))

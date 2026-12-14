@@ -49,6 +49,8 @@ Built with Flask, gunicorn and python-dotenv, like Don's other sites.
      until you change it from `change-me-please`.
    - `SECRET_KEY`: paste in a random string from
      `python3 -c "import secrets; print(secrets.token_hex(32))"`
+   - `DEADLINE`: the last day people can choose (e.g. `2026-12-31`). Choices
+     close by themselves after that day. Leave it empty for no deadline.
    - `BASE_URL`: the site's web address, e.g. `https://christmas.donaldj.co.uk`.
      Everyone's personal links are built from this.
 

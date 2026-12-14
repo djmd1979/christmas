@@ -4,6 +4,12 @@
   All you do is pick which charity it goes to.</div>
 {%- endmacro %}
 
+{% macro deadline_box(is_open=True) -%}
+{% if deadline %}
+<div class="deadline">{% if is_open %}⏰ Please choose by <strong>{{ deadline }}</strong>{% else %}Choices closed on {{ deadline }}{% endif %}</div>
+{% endif %}
+{%- endmacro %}
+
 {% macro total_box(counts) -%}
 {% set total = counts.values() | sum %}
 <div class="total"><strong>{{ total }}</strong> {{ "gift" if total == 1 else "gifts" }} chosen so far
