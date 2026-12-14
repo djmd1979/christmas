@@ -16,9 +16,7 @@
 {% set total = counts.values() | sum %}
 <div class="total">
   {%- if total == 0 %}No one has made their choice yet. Be the first! 🎄
-  {%- else %}<strong>{{ total }}</strong> {{ "person has made their choice" if total == 1 else "people have made their choices" }}
-  {%- if money(total) %} and <strong>{{ money(total) }}</strong> has been raised for charities{% if gift_aid %}
-  <span class="ga">That's {{ money(total, True) }} once Gift Aid is added</span>{% endif %}{% endif %}
+  {%- else %}<strong>{{ total }}</strong> {{ "person has made their choice" if total == 1 else "people have made their choices" }} 🎄
   {%- endif %}</div>
 {%- endmacro %}
 
