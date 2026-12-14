@@ -15,11 +15,14 @@
 
   <h2>Who to donate to</h2>
   <table>
-    <tr><th>Charity</th><th>Picks</th><th>To donate</th><th>On behalf of</th></tr>
+    <tr><th>Charity</th><th>Picks</th><th>To donate</th>{% if gift_aid %}<th>With Gift Aid</th>{% endif %}<th>On behalf of</th></tr>
     {% for s in summary %}
-    <tr><td><strong>{{ s.name }}</strong></td><td>{{ s.n }}</td><td>{{ money(s.n) }}</td><td>{{ s.who }}</td></tr>
+    <tr><td><strong>{{ s.name }}</strong></td><td>{{ s.n }}</td><td>{{ money(s.n) }}</td>{% if gift_aid %}<td>{{ money(s.n, True) }}</td>{% endif %}<td>{{ s.who }}</td></tr>
     {% endfor %}
   </table>
+
+  {% if gift_aid %}<p style="font-size:14px">Gift Aid reminder: make the declaration in your own name, and if a
+    charity asks whether you're giving on behalf of someone else, answer no.</p>{% endif %}
 
   <h2>People</h2>
   <p>Send each person their own link (for example by text or WhatsApp). Anyone with a link can make
