@@ -24,6 +24,23 @@
   {% if gift_aid %}<p style="font-size:14px">Gift Aid reminder: make the declaration in your own name, and if a
     charity asks whether you're giving on behalf of someone else, answer no.</p>{% endif %}
 
+  <h2 id="telegram">Telegram notifications</h2>
+  {% if telegram_msg %}<div class="notice">{{ telegram_msg }}</div>{% endif %}
+  {% if not telegram_on %}
+    <p>Off. To get a Telegram message whenever someone chooses, add your bot's token as
+      TELEGRAM_BOT_TOKEN in <code>.env</code> and restart (see the README).</p>
+  {% else %}
+    <p>{% if telegram_chat %}On: sending to <strong>{{ telegram_name or "chat " ~ telegram_chat }}</strong>.
+       {% else %}Almost there: send your bot any message in Telegram, then press the button below.{% endif %}</p>
+    <div class="row">
+      <form method="post" action="{{ url_for('admin_telegram_test') }}"><button class="secondary">Send a test message</button></form>
+      {% if telegram_chat and telegram_name %}
+      <form method="post" action="{{ url_for('admin_telegram_test') }}"><input type="hidden" name="forget" value="1">
+        <button class="secondary">Wrong chat? Find it again</button></form>
+      {% endif %}
+    </div>
+  {% endif %}
+
   <h2>People</h2>
   <p>Send each person their own link (for example by text or WhatsApp). Anyone with a link can make
     that person's choice, so send each link only to its owner.</p>
