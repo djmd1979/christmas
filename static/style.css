@@ -90,3 +90,5 @@ h2 { color:var(--red); font-size:30px; margin:34px 0 8px; }
   .lights i, .deco span { animation:none; } #snow { display:none; } }
 .small-link { font: 13px system-ui, sans-serif; color: var(--deep); }
 .deadline { text-align:center; font: 600 18px system-ui, sans-serif; color:var(--deep); background:#fff; border:2px dashed var(--red); border-radius:12px; padding:10px 14px; margin:16px 0; }
+.nopay .giftaid { display:block; margin-top:8px; font-size:16px; font-weight:500; }
+.total .ga { display:block; font-size:15px; opacity:.9; }

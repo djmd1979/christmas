@@ -1,7 +1,7 @@
 # Don's Christmas Giving 🎄
 
 A small, very festive website where each invited person picks one charity, and
-Don donates £10 to it on their behalf. Nobody pays anything on the site.
+Don donates to it on their behalf (the amount is DONATION_AMOUNT in `.env`). Nobody pays anything on the site.
 
 - Everyone gets a **personal link** and picks **one** charity (they can change
   their mind until choices close).
@@ -49,6 +49,8 @@ Built with Flask, gunicorn and python-dotenv, like Don's other sites.
      until you change it from `change-me-please`.
    - `SECRET_KEY`: paste in a random string from
      `python3 -c "import secrets; print(secrets.token_hex(32))"`
+   - `GIFT_AID`: `yes` to say on the site and cards that Gift Aid is added
+     (the charity gets 25% more, e.g. £15 becomes £18.75), `no` to leave it out.
    - `DEADLINE`: the last day people can choose (e.g. `2026-12-31`). Choices
      close by themselves after that day. Leave it empty for no deadline.
    - `BASE_URL`: the site's web address, e.g. `https://christmas.donaldj.co.uk`.

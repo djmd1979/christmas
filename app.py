@@ -63,6 +63,7 @@ app.config.update(
     SITE_TITLE=os.getenv("SITE_TITLE", "Don's Christmas Giving"),
     HOST_NAME=os.getenv("HOST_NAME", "Don"),
     AMOUNT=os.getenv("DONATION_AMOUNT", "10"),
+    GIFT_AID=os.getenv("GIFT_AID", "yes").strip().lower() in ("yes", "true", "1", "on"),
     BASE_URL=os.getenv("BASE_URL", "").rstrip("/"),
 )
 
@@ -140,11 +141,18 @@ def now():
     return datetime.now().strftime("%Y-%m-%d %H:%M")
 
 
-def money(n):
+def _pounds(value):
+    """£10, £12.50, £1,250 – pence only when needed."""
+    return f"£{value:,.0f}" if value == int(value) else f"£{value:,.2f}"
+
+
+def money(n, gift_aid=False):
+    """Amount for n gifts; with gift_aid=True, what the charity receives."""
     try:
-        return f"£{int(app.config['AMOUNT']) * n:,}"
+        total = int(app.config["AMOUNT"]) * n
     except ValueError:
         return ""
+    return _pounds(total * 1.25 if gift_aid else total)
 
 
 @app.context_processor
@@ -155,6 +163,7 @@ def site_vars():
         "amount": app.config["AMOUNT"],
         "money": money,
         "deadline": DEADLINE_TEXT,
+        "gift_aid": app.config["GIFT_AID"],
     }
 
 

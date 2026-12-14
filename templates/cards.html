@@ -73,7 +73,8 @@
       {% if deadline %}<p class="by">⏰ Please choose by <strong>{{ deadline }}</strong></p>{% endif %}
       <div class="qr">{{ c.qr }}</div>
       <p class="scan">📱 Scan with your phone's camera</p>
-      <p class="nopay">You don't pay anything – {{ host_name }} makes the donation for you</p>
+      <p class="nopay">You don't pay anything – {{ host_name }} makes the donation for you{% if gift_aid %},
+        with Gift Aid added so the charity gets {{ money(1, True) }}{% endif %}</p>
       <p class="link">{{ c.link }}</p>
       <p class="sign">With love, {{ host_name }} x</p>
     </div></div>

@@ -1,7 +1,9 @@
 {% macro no_pay_box() -%}
 <div class="nopay"><big>🎁 You don't need to pay anything! 🎁</big>
   {{ host_name }} is making a £{{ amount }} donation <u>on your behalf</u> as your Christmas present.
-  All you do is pick which charity it goes to.</div>
+  All you do is pick which charity it goes to.
+  {% if gift_aid and money(1) %}<span class="giftaid">✨ Plus Gift Aid: {{ host_name }} is adding Gift Aid to every gift,
+    so your charity actually receives <strong>{{ money(1, True) }}</strong>. It doesn't involve you at all: nothing to pay or fill in.</span>{% endif %}</div>
 {%- endmacro %}
 
 {% macro deadline_box(is_open=True) -%}
@@ -13,7 +15,8 @@
 {% macro total_box(counts) -%}
 {% set total = counts.values() | sum %}
 <div class="total"><strong>{{ total }}</strong> {{ "gift" if total == 1 else "gifts" }} chosen so far
-  {% if money(total) %}&middot; <strong>{{ money(total) }}</strong> to give{% endif %}</div>
+  {% if money(total) %}&middot; <strong>{{ money(total) }}</strong> to give{% if gift_aid %}
+  <span class="ga">({{ money(total, True) }} for the charities with Gift Aid)</span>{% endif %}{% endif %}</div>
 {%- endmacro %}
 
 {% macro card(ch, n, chooser=False, chosen=False) -%}
