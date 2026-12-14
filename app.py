@@ -27,6 +27,8 @@ from flask import (Flask, Response, abort, g, redirect, render_template,
                    request, session, url_for)
 from markupsafe import Markup
 
+import notify_telegram
+
 load_dotenv()
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -112,6 +114,42 @@ def init_db():
 
 init_db()
 load_charities()  # fail early if charities.json has a typo
+
+
+def get_setting(key, default=None, conn=None):
+    conn = conn or get_db()
+    row = conn.execute("SELECT value FROM settings WHERE key=?", (key,)).fetchone()
+    return row["value"] if row else default
+
+
+def set_setting(key, value, conn=None):
+    conn = conn or get_db()
+    conn.execute("INSERT INTO settings(key, value) VALUES(?, ?) "
+                 "ON CONFLICT(key) DO UPDATE SET value=excluded.value", (key, value))
+    conn.commit()
+
+
+def telegram_chat_id(discover=True):
+    """Chat to notify: TELEGRAM_CHAT_ID, else the one found earlier, else look it up.
+
+    Uses its own database connection so it can run in a background thread.
+    """
+    if notify_telegram.configured_chat_id():
+        return notify_telegram.configured_chat_id()
+    conn = sqlite3.connect(DB_PATH, timeout=10)
+    conn.row_factory = sqlite3.Row
+    try:
+        chat = get_setting("telegram_chat_id", conn=conn)
+        if chat or not discover or not notify_telegram.enabled():
+            return chat
+        found = notify_telegram.find_chat()
+        if found:
+            set_setting("telegram_chat_id", found[0], conn=conn)
+            set_setting("telegram_chat_name", found[1], conn=conn)
+            return found[0]
+        return None
+    finally:
+        conn.close()
 
 
 def manually_open():
@@ -208,6 +246,7 @@ def person_page(token):
             db.execute("UPDATE people SET charity_id=?, picked_at=? WHERE id=?",
                        (choice, now(), person["id"]))
             db.commit()
+            notify_pick(person, valid.get(person["charity_id"]), valid[choice])
             return redirect(url_for("person_page", token=token, thanks=1))
         error = "Please pick one of the charities below."
 
@@ -221,6 +260,23 @@ def person_page(token):
         thanks=request.args.get("thanks") == "1" and person["charity_id"] in valid,
         error=error,
     )
+
+
+def notify_pick(person, old_name, new_name):
+    """Tell Don on Telegram (if set up). Never affects the person's pick."""
+    if old_name == new_name or not notify_telegram.enabled():
+        return
+    try:
+        row = get_db().execute(
+            "SELECT COUNT(*) AS total, COUNT(charity_id) AS chosen FROM people").fetchone()
+        if old_name:
+            text = f"🔄 {person['name']} changed their choice from {old_name} to {new_name}"
+        else:
+            text = f"🎄 {person['name']} chose {new_name}"
+        text += f"\n({row['chosen']} of {row['total']} have now chosen)"
+        notify_telegram.send_in_background(text, telegram_chat_id)
+    except Exception as exc:
+        app.logger.warning("Could not queue Telegram notification: %s", exc)
 
 
 @app.route("/health")
@@ -292,6 +348,10 @@ def admin():
         waiting=waiting,
         is_open=picks_open(),
         manually_open=manually_open(),
+        telegram_on=notify_telegram.enabled(),
+        telegram_chat=telegram_chat_id(discover=False),
+        telegram_name=get_setting("telegram_chat_name", ""),
+        telegram_msg=session.pop("telegram_msg", None),
         deadline_passed=deadline_passed(),
         base=base_url(),
     )
@@ -372,6 +432,22 @@ def admin_cards():
         cards.append({"name": p["name"], "link": link, "qr": qr_svg(link)})
     sheets = [cards[i:i + 4] for i in range(0, len(cards), 4)]
     return render_template("cards.html", sheets=sheets, count=len(cards))
+
+
+@app.route("/admin/telegram-test", methods=["POST"])
+@admin_required
+def admin_telegram_test():
+    if request.form.get("forget"):
+        get_db().execute("DELETE FROM settings WHERE key IN ('telegram_chat_id', 'telegram_chat_name')")
+        get_db().commit()
+    try:
+        chat = telegram_chat_id()
+    except Exception as exc:
+        chat, error = None, f"Couldn't reach Telegram: {exc}"
+    else:
+        error = notify_telegram.send(f"🎅 Test from {app.config['SITE_TITLE']}: notifications are working!", chat)
+    session["telegram_msg"] = error or "Test message sent. Check Telegram!"
+    return redirect(url_for("admin") + "#telegram")
 
 
 @app.route("/admin/picks.csv")

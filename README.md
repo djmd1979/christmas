@@ -93,6 +93,23 @@ Built with Flask, gunicorn and python-dotenv, like Don's other sites.
 6. Use **Who to donate to** (or **Download as spreadsheet**) to make the
    donations.
 
+## Telegram notifications (optional)
+
+Get a Telegram message like "🎄 Calum chose MND Scotland" whenever someone
+makes or changes their choice.
+
+1. In Telegram, open a chat with **@BotFather**, send `/newbot`, and follow
+   the steps (any name will do). It gives you a token that looks like
+   `123456789:ABCdef...`.
+2. Open your new bot (BotFather gives you a link) and send it any message,
+   e.g. "hello". This lets the bot message you back.
+3. Put the token in `.env` as `TELEGRAM_BOT_TOKEN=...` and restart the site.
+4. On the admin page, under **Telegram notifications**, press
+   **Send a test message**. The site finds your chat and sends you a test.
+
+Keep the token private. If anything goes wrong with Telegram, people can
+still make their choices as normal.
+
 ## Changing the charities
 
 Edit `charities.json`, keeping the same layout, then restart the site.
