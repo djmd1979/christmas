@@ -1,0 +1,90 @@
+:root { --red:#c8102e; --deep:#7a0019; --green:#0f5132; --pine:#0a3a24; --gold:#f5c542;
+        --cream:#fffaf0; --ink:#2b1d14; --muted:#6b5a4a; }
+* { box-sizing: border-box; }
+html { background:#0a3a24; }
+body { margin:0; color:var(--ink); min-height:100vh;
+       font: 17px/1.6 'Lora', Georgia, serif;
+       background:
+         radial-gradient(circle at 20% 10%, #1b6b45 0, transparent 40%),
+         radial-gradient(circle at 80% 30%, #145a3a 0, transparent 45%),
+         repeating-linear-gradient(45deg, #0a3a24 0 22px, #0d4229 22px 44px); }
+.xmas { font-family:'Mountains of Christmas', 'Lora', cursive; }
+
+/* fairy lights */
+.lights { position:fixed; top:-8px; left:0; right:0; height:60px; z-index:30; pointer-events:none;
+          display:flex; justify-content:space-around; }
+.lights::before { content:""; position:absolute; top:10px; left:-2%; width:104%; height:30px;
+          border-bottom:2px solid #222; border-radius:0 0 50% 50%; }
+.lights i { width:12px; height:22px; margin-top:24px; border-radius:50%; display:block; position:relative;
+            animation: flash 1.2s infinite alternate; }
+.lights i::before { content:""; position:absolute; top:-6px; left:3px; width:6px; height:7px; background:#333; border-radius:2px; }
+.lights i:nth-child(4n+1){ background:#ff2d55; box-shadow:0 0 14px 4px #ff2d55; }
+.lights i:nth-child(4n+2){ background:#ffd60a; box-shadow:0 0 14px 4px #ffd60a; animation-delay:.3s; }
+.lights i:nth-child(4n+3){ background:#30d158; box-shadow:0 0 14px 4px #30d158; animation-delay:.6s; }
+.lights i:nth-child(4n){   background:#0a84ff; box-shadow:0 0 14px 4px #0a84ff; animation-delay:.9s; }
+@keyframes flash { to { opacity:.25; box-shadow:none; } }
+
+/* snow */
+#snow { position:fixed; inset:0; pointer-events:none; z-index:5; }
+
+header { position:relative; text-align:center; padding:70px 16px 40px; color:#fff; overflow:hidden; }
+header h1 { margin:0; font-size:clamp(40px, 8vw, 72px); line-height:1.05; color:#fff;
+            text-shadow: 0 0 6px #fff, 0 0 18px var(--gold), 3px 3px 0 var(--red), 6px 6px 0 var(--deep); }
+header p.sub { margin:10px 0 0; font-size:clamp(20px, 3.5vw, 28px); color:var(--gold);
+               text-shadow:2px 2px 0 var(--deep); }
+.deco { font-size:clamp(28px, 6vw, 46px); letter-spacing:6px; display:block; margin-bottom:8px; }
+.deco span { display:inline-block; animation: bob 2.4s ease-in-out infinite; }
+.deco span:nth-child(2n){ animation-delay:.6s; }
+.deco span:nth-child(3n){ animation-delay:1.1s; }
+@keyframes bob { 50% { transform: translateY(-8px) rotate(-8deg); } }
+
+main { position:relative; z-index:10; max-width:780px; margin:0 auto 40px; padding:34px 26px 46px;
+       background:var(--cream); border-radius:18px;
+       border:14px solid transparent;
+       border-image: repeating-linear-gradient(45deg, var(--red) 0 16px, #fff 16px 32px) 14;
+       box-shadow: 0 20px 60px #0008; }
+.intro { font-size:19px; }
+.total { background:linear-gradient(135deg, var(--red), var(--deep)); color:#fff; border-radius:14px;
+         padding:16px 18px; margin:22px 0; text-align:center; font-size:19px;
+         box-shadow: inset 0 0 0 3px var(--gold); }
+.total strong { color:var(--gold); font-size:28px; }
+.card { display:block; background:#fff; border:3px solid #e9dcc0; border-radius:14px;
+        padding:18px 20px 16px 66px; margin:16px 0; position:relative; transition:transform .15s, box-shadow .15s; }
+.card::before { content:attr(data-icon); position:absolute; left:14px; top:16px; font-size:34px; }
+label.card { cursor:pointer; }
+label.card:hover { transform: rotate(-.6deg) scale(1.01); box-shadow:0 6px 18px #0002; border-color:var(--gold); }
+.card input[type=radio] { position:absolute; opacity:0; }
+.card.chosen, .card:has(input:checked) { border-color:var(--green); background:#f2fbf5;
+        box-shadow:0 0 0 4px var(--gold), 0 0 24px #f5c54288; }
+.card:has(input:checked) .tick, .card.chosen .tick { display:inline-block; }
+.tick { display:none; float:right; background:var(--green); color:#fff; border-radius:20px;
+        padding:3px 12px; font-size:14px; font-family:system-ui, sans-serif; }
+.card h3 { margin:0 0 2px; font-size:22px; color:var(--red); }
+.meta { font-size:14px; color:var(--muted); font-family:system-ui, sans-serif; margin-bottom:6px; }
+.count { font-family:system-ui, sans-serif; font-size:15px; color:var(--green); font-weight:600; margin-top:8px; }
+.card a { font-size:14px; font-family:system-ui, sans-serif; color:var(--deep); }
+button, .btn { font: 700 18px system-ui, sans-serif; color:#fff; border:0; border-radius:40px; padding:14px 30px;
+        cursor:pointer; text-decoration:none; display:inline-block;
+        background: repeating-linear-gradient(45deg, var(--red) 0 12px, var(--deep) 12px 24px);
+        box-shadow: 0 0 0 3px var(--gold), 0 6px 16px #0004; text-shadow:1px 1px 0 #0006; }
+button:hover, .btn:hover { filter:brightness(1.15); }
+.btn.green { background:var(--green); }
+button.secondary { background:#fff; color:var(--ink); box-shadow:0 0 0 1px #bbb; font-weight:500;
+        text-shadow:none; font-size:15px; padding:10px 18px; }
+button.small { font-size:13px; padding:5px 10px; }
+.notice { background:#eef8f1; border:2px dashed var(--green); padding:12px 16px; border-radius:10px; margin:16px 0; }
+.warn { background:#fff1f1; border-color:var(--red); }
+.nopay { background:var(--gold); color:var(--deep); border-radius:14px; padding:16px 20px; margin:0 0 22px;
+         text-align:center; font: 600 19px/1.45 system-ui, sans-serif; box-shadow:0 0 0 4px #fff, 0 0 0 7px var(--red); }
+.nopay big { display:block; font-size:24px; font-weight:800; margin-bottom:4px; }
+.celebrate { font-size:20px; text-align:center; background:#fff8e1; border:3px solid var(--gold); }
+footer { position:relative; z-index:10; text-align:center; color:#fff; font-size:22px; padding:10px 20px 40px; }
+table { width:100%; border-collapse:collapse; background:#fff; font: 14px system-ui, sans-serif; }
+th, td { text-align:left; padding:8px; border-bottom:1px solid #eee2c8; vertical-align:top; }
+input[type=text], input[type=password], textarea { font: 16px system-ui, sans-serif; padding:8px;
+         border:1px solid #bbb; border-radius:6px; width:100%; }
+code.link { font-size:12px; word-break:break-all; background:#f3efe6; padding:2px 4px; border-radius:4px; }
+h2 { color:var(--red); font-size:30px; margin:34px 0 8px; }
+.row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+@media (prefers-reduced-motion: reduce) {
+  .lights i, .deco span { animation:none; } #snow { display:none; } }

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% from "_macros.html" import no_pay_box, total_box, card with context %}
+{% block body %}
+  {{ no_pay_box() }}
+  <p class="intro">This Christmas, instead of a present, {{ host_name }} is giving
+    <strong>£{{ amount }}</strong> to a charity on behalf of each person invited.
+    Everyone gets to choose which charity their gift goes to.
+    Nobody is being asked to donate: {{ host_name }} pays for every gift.</p>
+  <p>If you've been invited you'll have a personal link to make your choice.
+    Choices are kept private; below you can see how many people have picked each charity.</p>
+  {{ total_box(counts) }}
+  {% for ch in charities %}{{ card(ch, counts.get(ch.id, 0)) }}{% endfor %}
+{% endblock %}

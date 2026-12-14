@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Admin sign in{% endblock %}
+{% block sub %}Admin{% endblock %}
+{% block body %}
+  {% if no_password %}
+    <div class="notice warn">No admin password has been set. Open the <code>.env</code> file, set
+      ADMIN_PASSWORD to your own password, then restart the site.</div>
+  {% else %}
+    {% if error %}<div class="notice warn">{{ error }}</div>{% endif %}
+    <form method="post" action="{{ url_for('admin_login') }}" style="max-width:360px;margin:30px auto">
+      <p>Admin password</p>
+      <p><input type="password" name="password" autofocus></p>
+      <p><button type="submit">Sign in</button></p>
+    </form>
+  {% endif %}
+{% endblock %}

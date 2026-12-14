@@ -1,0 +1,14 @@
+# Example systemd service. Adjust User and the paths to match Zuluserver,
+# then copy to /etc/systemd/system/christmas.service
+[Unit]
+Description=Don's Christmas Giving site
+After=network.target
+
+[Service]
+User=don
+WorkingDirectory=/home/don/christmas
+ExecStart=/home/don/christmas/venv/bin/gunicorn -w 2 -b 127.0.0.1:8080 app:app
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

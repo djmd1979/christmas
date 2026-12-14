@@ -1,0 +1,28 @@
+{% macro no_pay_box() -%}
+<div class="nopay"><big>🎁 You don't need to pay anything! 🎁</big>
+  {{ host_name }} is making a £{{ amount }} donation <u>on your behalf</u> as your Christmas present.
+  All you do is pick which charity it goes to.</div>
+{%- endmacro %}
+
+{% macro total_box(counts) -%}
+{% set total = counts.values() | sum %}
+<div class="total"><strong>{{ total }}</strong> {{ "gift" if total == 1 else "gifts" }} chosen so far
+  {% if money(total) %}&middot; <strong>{{ money(total) }}</strong> to give{% endif %}</div>
+{%- endmacro %}
+
+{% macro card(ch, n, chooser=False, chosen=False) -%}
+{% set inner %}
+  <span class="tick">Your choice</span>
+  <h3>{{ ch.name }}</h3>
+  <div class="meta">{{ ch.cause }} &middot; {{ ch.area }}</div>
+  <div>{{ ch.blurb }}</div>
+  <div class="count">{{ n }} {{ "person has" if n == 1 else "people have" }} chosen this</div>
+  <a href="{{ ch.url }}" target="_blank" rel="noopener">About this charity &rarr;</a>
+  <span class="meta">(just for reading; no need to donate there yourself)</span>
+{% endset %}
+{% if chooser %}
+<label class="card" data-icon="{{ ch.icon or '🎁' }}"><input type="radio" name="charity" value="{{ ch.id }}"{% if chosen %} checked{% endif %} required>{{ inner }}</label>
+{% else %}
+<div class="card{% if chosen %} chosen{% endif %}" data-icon="{{ ch.icon or '🎁' }}">{{ inner }}</div>
+{% endif %}
+{%- endmacro %}

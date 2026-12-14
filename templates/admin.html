@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Admin{% endblock %}
+{% block sub %}Admin{% endblock %}
+{% block body %}
+  <div class="notice">{{ people|length }} invited &middot; {{ people|length - waiting }} chosen &middot;
+    {{ waiting }} still to choose. Choices are <strong>{{ "open" if is_open else "closed" }}</strong>.</div>
+  <div class="row">
+    <form method="post" action="{{ url_for('admin_toggle') }}">
+      <button class="secondary">{{ "Close choices" if is_open else "Reopen choices" }}</button></form>
+    <a class="btn green" href="{{ url_for('admin_csv') }}">Download as spreadsheet</a>
+    <form method="post" action="{{ url_for('admin_logout') }}"><button class="secondary">Sign out</button></form>
+  </div>
+
+  <h2>Who to donate to</h2>
+  <table>
+    <tr><th>Charity</th><th>Picks</th><th>To donate</th><th>On behalf of</th></tr>
+    {% for s in summary %}
+    <tr><td><strong>{{ s.name }}</strong></td><td>{{ s.n }}</td><td>{{ money(s.n) }}</td><td>{{ s.who }}</td></tr>
+    {% endfor %}
+  </table>
+
+  <h2>People</h2>
+  <p>Send each person their own link (for example by text or WhatsApp). Anyone with a link can make
+    that person's choice, so send each link only to its owner.</p>
+  {% if people %}
+  <table>
+    <tr><th>Person &amp; personal link</th><th>Choice</th><th></th></tr>
+    {% for p in people %}
+    {% set link = base ~ url_for('person_page', token=p.token) %}
+    <tr>
+      <td><strong>{{ p.name }}</strong><br>
+        <code class="link">{{ link }}</code>
+        <button class="small secondary" type="button" data-link="{{ link }}"
+          onclick="navigator.clipboard.writeText(this.dataset.link);this.textContent='Copied'">Copy link</button></td>
+      <td>{% if p.charity_id %}{{ names.get(p.charity_id, p.charity_id) }}{% else %}<em style="color:#999">not yet</em>{% endif %}
+        <br><span style="color:#999">{{ p.picked_at or "" }}</span></td>
+      <td><div class="row">
+        <form method="post" action="{{ url_for('admin_clear') }}"><input type="hidden" name="id" value="{{ p.id }}">
+          <button class="small secondary"{% if not p.charity_id %} disabled{% endif %}>Clear pick</button></form>
+        <form method="post" action="{{ url_for('admin_remove') }}" data-name="{{ p.name }}"
+          onsubmit="return confirm('Remove ' + this.dataset.name + '? Their link will stop working.')">
+          <input type="hidden" name="id" value="{{ p.id }}"><button class="small secondary">Remove</button></form>
+      </div></td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+    <p><em>No one added yet.</em></p>
+  {% endif %}
+
+  <h2>Add people</h2>
+  <form method="post" action="{{ url_for('admin_add') }}">
+    <p>Type one name per line, then press Add.</p>
+    <textarea name="names" rows="6" placeholder="Auntie Morag&#10;Calum&#10;Kirsty"></textarea>
+    <p><button type="submit">Add</button></p>
+  </form>
+{% endblock %}

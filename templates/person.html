@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% from "_macros.html" import no_pay_box, total_box, card with context %}
+{% block title %}{{ site_title }} – {{ person.name }}{% endblock %}
+{% block body %}
+  {{ no_pay_box() }}
+  <p class="intro">Hello <strong>{{ person.name }}</strong>! 🎁</p>
+  <p>This year {{ host_name }} will give <strong>£{{ amount }}</strong> to a charity on your behalf.
+    You won't be asked for any money, now or later. Please choose the one you'd like your gift to go to.
+    Your choice is private: other people only see how many times each charity has been picked, not who picked it.</p>
+
+  {% if error %}
+    <div class="notice warn">{{ error }}</div>
+  {% elif thanks %}
+    <div class="notice celebrate">Thank you! £{{ amount }} will go to <strong>{{ current_name }}</strong>
+      on your behalf. Ho ho ho, Merry Christmas! 🎄🎅🎁</div>
+  {% elif current_name %}
+    <div class="notice">You chose <strong>{{ current_name }}</strong>. Thank you!
+      {% if is_open %}You can change your mind below until choices close.{% endif %}</div>
+  {% endif %}
+
+  {{ total_box(counts) }}
+
+  {% if is_open %}
+    <form method="post">
+      {% for ch in charities %}{{ card(ch, counts.get(ch.id, 0), chooser=True, chosen=(ch.id == person.charity_id)) }}{% endfor %}
+      <p style="text-align:center;margin-top:22px">
+        <button type="submit">{{ "Change my choice" if person.charity_id else "Make my choice" }}</button></p>
+    </form>
+  {% else %}
+    <div class="notice warn">Choices are now closed. Thank you for taking part!</div>
+    {% for ch in charities %}{{ card(ch, counts.get(ch.id, 0), chosen=(ch.id == person.charity_id)) }}{% endfor %}
+  {% endif %}
+{% endblock %}
+{% block scripts %}{% if thanks %}<script src="{{ url_for('static', filename='confetti.js') }}"></script>{% endif %}{% endblock %}

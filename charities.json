@@ -1,0 +1,56 @@
+[
+  {
+    "id": "alzheimer-scotland",
+    "name": "Alzheimer Scotland",
+    "cause": "Dementia support",
+    "area": "Scotland, with a centre in Stornoway",
+    "blurb": "Runs the Western Isles Dementia Resource Centre in Stornoway, with day care, carers' groups, advice and activities for people living with dementia and their families.",
+    "url": "https://www.alzscot.org",
+    "icon": "💜"
+  },
+  {
+    "id": "wicci",
+    "name": "Western Isles Cancer Care Initiative",
+    "cause": "Cancer support",
+    "area": "Outer Hebrides",
+    "blurb": "A local island charity giving people with cancer help with travel and living costs, plus counselling and complementary therapies at its centre in Stornoway.",
+    "url": "https://www.justgiving.com/charity/wicci",
+    "icon": "🎗️"
+  },
+  {
+    "id": "bethesda",
+    "name": "Bethesda Hospice",
+    "cause": "Hospice and end-of-life care",
+    "area": "Stornoway, Isle of Lewis",
+    "blurb": "The islands' own hospice, caring for people (many with cancer) and their families at the end of life.",
+    "url": "https://www.palliativecarescotland.org.uk/content/services_by_nhs_board/?id=63",
+    "icon": "🕯️"
+  },
+  {
+    "id": "mnd-scotland",
+    "name": "MND Scotland",
+    "cause": "Motor neurone disease support",
+    "area": "Scotland",
+    "blurb": "Gives people with MND and their families across Scotland, including the islands, advice, equipment, grants and emotional support.",
+    "url": "https://mndscotland.org.uk",
+    "icon": "💙"
+  },
+  {
+    "id": "guide-dogs",
+    "name": "Guide Dogs (Scotland)",
+    "cause": "Guide dogs",
+    "area": "UK, with a Scotland team",
+    "blurb": "Breeds and trains guide dogs and supports blind and partially sighted people to get out and about independently.",
+    "url": "https://www.guidedogs.org.uk/guide-dogs-scotland/",
+    "icon": "🦮"
+  },
+  {
+    "id": "lullaby-trust",
+    "name": "The Lullaby Trust",
+    "cause": "Sudden infant death",
+    "area": "UK, now including Scotland",
+    "blurb": "Supports bereaved families after the sudden death of a baby and gives safer-sleep advice. It took over the work of the Scottish Cot Death Trust in 2026.",
+    "url": "https://www.lullabytrust.org.uk/supporting-families-in-scotland/",
+    "icon": "👶"
+  }
+]
