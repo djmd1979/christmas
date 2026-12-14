@@ -1,14 +1,22 @@
 {% extends "base.html" %}
-{% from "_macros.html" import no_pay_box, deadline_box, total_box, card with context %}
+{% block sub %}Season's greetings from {{ host_name }}{% endblock %}
 {% block body %}
-  {{ no_pay_box() }}
-  <p class="intro">This Christmas, instead of a present, {{ host_name }} is giving
-    <strong>£{{ amount }}</strong> to a charity on behalf of each person invited.
-    Everyone gets to choose which charity their gift goes to.
-    Nobody is being asked to donate: {{ host_name }} pays for every gift.</p>
-  <p>If you've been invited you'll have a personal link to make your choice.
-    Choices are kept private; below you can see how many people have picked each charity.</p>
-  {{ deadline_box(is_open) }}
-  {{ total_box(counts) }}
-  {% for ch in charities %}{{ card(ch, counts.get(ch.id, 0)) }}{% endfor %}
+{% set total = counts.values() | sum %}
+<div class="landing">
+  <p class="landing-lead">This Christmas, our presents are going to good causes close to our hearts.</p>
+
+  <div class="bigcount">
+    <div class="ring"><span class="num xmas">{{ total }}</span></div>
+    <p class="countline">{{ "person has" if total == 1 else "people have" }} chosen a charity so far</p>
+  </div>
+
+  <p class="landing-sub">Supporting causes that help people here at home</p>
+  <div class="badges">
+    {% for ch in charities %}
+    <span class="badge"><span class="bi">{{ ch.icon or '🎁' }}</span>{{ ch.name }}</span>
+    {% endfor %}
+  </div>
+
+  <p class="landing-foot xmas">Wishing you all a very Merry Christmas<br>and a Happy New Year ✨</p>
+</div>
 {% endblock %}
