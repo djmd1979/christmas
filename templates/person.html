@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_macros.html" import no_pay_box, total_box, card with context %}
+{% from "_macros.html" import no_pay_box, deadline_box, total_box, card with context %}
 {% block title %}{{ site_title }} – {{ person.name }}{% endblock %}
 {% block body %}
   {{ no_pay_box() }}
@@ -7,6 +7,8 @@
   <p>This year {{ host_name }} will give <strong>£{{ amount }}</strong> to a charity on your behalf.
     You won't be asked for any money, now or later. Please choose the one you'd like your gift to go to.
     Your choice is private: other people only see how many times each charity has been picked, not who picked it.</p>
+
+  {{ deadline_box(is_open) }}
 
   {% if error %}
     <div class="notice warn">{{ error }}</div>
@@ -27,7 +29,8 @@
         <button type="submit">{{ "Change my choice" if person.charity_id else "Make my choice" }}</button></p>
     </form>
   {% else %}
-    <div class="notice warn">Choices are now closed. Thank you for taking part!</div>
+    <div class="notice warn">Choices are now closed. Thank you for taking part!
+      {% if not current_name %}If you'd still like to choose, just let {{ host_name }} know.{% endif %}</div>
     {% for ch in charities %}{{ card(ch, counts.get(ch.id, 0), chosen=(ch.id == person.charity_id)) }}{% endfor %}
   {% endif %}
 {% endblock %}
