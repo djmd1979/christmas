@@ -92,3 +92,19 @@ h2 { color:var(--red); font-size:30px; margin:34px 0 8px; }
 .deadline { text-align:center; font: 600 18px system-ui, sans-serif; color:var(--deep); background:#fff; border:2px dashed var(--red); border-radius:12px; padding:10px 14px; margin:16px 0; }
 .nopay .giftaid { display:block; margin-top:8px; font-size:16px; font-weight:500; }
 .total .ga { display:block; font-size:15px; opacity:.9; }
+/* landing page */
+.landing { text-align:center; }
+.landing-lead { font-size:22px; line-height:1.5; margin:6px 0 26px; }
+.bigcount { margin:10px auto 30px; }
+.ring { width:190px; height:190px; margin:0 auto; border-radius:50%; display:flex; align-items:center; justify-content:center;
+        background: radial-gradient(circle, #fff 0 58%, transparent 59%),
+                    repeating-conic-gradient(var(--red) 0 15deg, var(--green) 15deg 30deg);
+        box-shadow: 0 0 0 6px var(--gold), 0 10px 30px #0003; }
+.ring .num { font-size:96px; line-height:1; color:var(--red); text-shadow:3px 3px 0 #f5c54288; }
+.countline { font-size:24px; margin:18px 0 0; color:var(--green); font-weight:600; }
+.landing-sub { font: 600 15px system-ui, sans-serif; text-transform:uppercase; letter-spacing:1.5px; color:var(--muted); margin:10px 0 12px; }
+.badges { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; }
+.badge { background:#fff; border:2px solid #e9dcc0; border-radius:30px; padding:7px 14px 7px 10px;
+         font: 600 15px system-ui, sans-serif; color:var(--deep); }
+.badge .bi { margin-right:6px; }
+.landing-foot { font-size:30px; color:var(--red); margin:34px 0 4px; line-height:1.2; }
