@@ -14,9 +14,12 @@
 
 {% macro total_box(counts) -%}
 {% set total = counts.values() | sum %}
-<div class="total"><strong>{{ total }}</strong> {{ "gift" if total == 1 else "gifts" }} chosen so far
-  {% if money(total) %}&middot; <strong>{{ money(total) }}</strong> to give{% if gift_aid %}
-  <span class="ga">({{ money(total, True) }} for the charities with Gift Aid)</span>{% endif %}{% endif %}</div>
+<div class="total">
+  {%- if total == 0 %}No one has made their choice yet. Be the first! 🎄
+  {%- else %}<strong>{{ total }}</strong> {{ "person has made their choice" if total == 1 else "people have made their choices" }}
+  {%- if money(total) %} and <strong>{{ money(total) }}</strong> has been raised for charities{% if gift_aid %}
+  <span class="ga">That's {{ money(total, True) }} once Gift Aid is added</span>{% endif %}{% endif %}
+  {%- endif %}</div>
 {%- endmacro %}
 
 {% macro card(ch, n, chooser=False, chosen=False) -%}
