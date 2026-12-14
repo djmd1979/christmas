@@ -10,7 +10,7 @@
     <p class="countline">{{ "person has" if total == 1 else "people have" }} chosen a charity so far</p>
   </div>
 
-  <p class="landing-sub">Supporting causes that help people here at home</p>
+  <p class="landing-sub">Supporting these causes</p>
   <div class="badges">
     {% for ch in charities %}
     <span class="badge"><span class="bi">{{ ch.icon or '🎁' }}</span>{{ ch.name }}</span>
